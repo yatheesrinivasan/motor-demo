@@ -13,11 +13,11 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(ringbuf_tests test_ringbuf.cpp)
-target_link_libraries(ringbuf_tests PRIVATE ringbuf::ringbuf GTest::gtest_main)
-target_compile_features(ringbuf_tests PRIVATE cxx_std_17)
+add_executable(motor_demo_tests test_motor_demo.cpp)
+target_link_libraries(motor_demo_tests PRIVATE motor_demo::motor_demo GTest::gtest_main)
+target_compile_features(motor_demo_tests PRIVATE cxx_std_17)
 
 include(GoogleTest)
 # PRE_TEST discovery: listing happens when ctest runs, which also works for
 # cross-compiled binaries executed through an emulator/simulator later.
-gtest_discover_tests(ringbuf_tests DISCOVERY_MODE PRE_TEST)
+gtest_discover_tests(motor_demo_tests DISCOVERY_MODE PRE_TEST)
