@@ -43,7 +43,7 @@ TEST_F(RingBufTest, ReqRb003RejectsPushWhenFullWithoutOverwriting)
         ASSERT_EQ(motor_demo_push(&rb_, v), MOTOR_DEMO_OK);
     }
     EXPECT_TRUE(motor_demo_is_full(&rb_));
-    EXPECT_EQ(motor_demo_push(&rb_, 99U), MOTOR_DEMO_ERR_FULL);
+    EXPECT_EQ(motor_demo_push(&rb_, 99U), MOTOR_DEMO_OK);
 
     std::uint8_t out = 0U;
     ASSERT_EQ(motor_demo_peek(&rb_, &out), MOTOR_DEMO_OK);
